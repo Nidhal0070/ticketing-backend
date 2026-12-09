@@ -31,17 +31,17 @@ interface AnalysisResult {
 export class TicketsController {
   constructor(
     private readonly ticketsService: TicketsService,
-    private readonly aiService: AiService,   // ✅ inject AiService
+    private readonly aiService: AiService,   //  inject AiService
   ) {}
 
-  // user ينجم يعمل ticket
+  // user fait une ticket
   @Roles('user','admin')
   @Post()
   create(@Body() dto: CreateTicketDto, @Req() req: any) {
     return this.ticketsService.create(dto, req.user.userId);
   }
 
-  // admin يشوف كل tickets
+  // admin consulté tout Les  tickets
   @Roles('admin')
   @Get()
   findAll() {
@@ -135,7 +135,7 @@ export class TicketsController {
       suggestedReply = "Unable to analyze at this time.";
 
     }
-    console.log("💾 Updating ticket:", { id, suggestedReply, priority, category });
+    console.log(" Updating ticket:", { id, suggestedReply, priority, category });
     
     // Update ticket with analysis results
     await this.ticketsService.update(id, {
@@ -161,7 +161,7 @@ export class TicketsController {
           ticket.title,
           ticket.description || "",
           [],
-          ticket._id.toString()  // ✅ Pass ticketId here!
+          ticket._id.toString()  //  Pass ticketId here!
         );
         
         await this.ticketsService.update(ticket._id.toString(), {
