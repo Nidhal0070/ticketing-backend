@@ -15,8 +15,8 @@ return this.authService.register(body)
 
 @Post('login')
 login(@Body() body:any){
-  console.log('🔐 [AUTH] Login attempt received:', { email: body.email, timestamp: new Date().toISOString() });
-  console.log('📨 [AUTH] Request body:', JSON.stringify(body, null, 2));
+  console.log(' [AUTH] Login attempt received:', { email: body.email, timestamp: new Date().toISOString() });
+  console.log(' [AUTH] Request body:', JSON.stringify(body, null, 2));
   return this.authService.login(body);
 }
  // Nouveau: L'IA appelle cet endpoint pour notifier l'admin
@@ -26,14 +26,14 @@ login(@Body() body:any){
       id: Date.now(),
       ticketId: body.ticketId,
       title: body.title || `Ticket #${body.ticketId.slice(-6)}`,
-      message: `⚠️ L'IA demande votre intervention. Raison: ${body.reason}`,
+      message: ` L'IA demande votre intervention. Raison: ${body.reason}`,
       urgency: body.urgency || 'medium',
       read: false,
       createdAt: new Date()
     };
     
     notificationsStore.push(notification);
-    console.log(`📧 Notification créée: ${notification.message}`);
+    console.log(` Notification créée: ${notification.message}`);
     
     return { message: 'Admin notifié avec succès', notification };
   }
