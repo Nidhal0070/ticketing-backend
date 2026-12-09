@@ -147,7 +147,7 @@ export class TicketsController {
     
     return { suggestion, priority, category };
   }
-  // داخل الـ class TicketsController
+  //  class Dans  TicketsController
   @Roles('admin')
   @Post('analyze-all')
   async analyzeAllTickets() {
