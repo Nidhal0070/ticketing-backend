@@ -92,8 +92,8 @@ export class AiService {
   // Appel HTTP interne pour notifier l'admin
   private async notifyAdmin(ticketId: string, title: string, reason: string, urgency: string) {
     try {
-      console.log(`📧 [IA] Attempting to notify admin at: ${this.backendUrl}/auth/notify-admin`);
-      console.log(`📧 [IA] Notification data:`, { ticketId, title, reason, urgency });
+      console.log(` [IA] Attempting to notify admin at: ${this.backendUrl}/auth/notify-admin`);
+      console.log(` [IA] Notification data:`, { ticketId, title, reason, urgency });
       
       await firstValueFrom(
         this.httpService.post(`${this.backendUrl}/auth/notify-admin`, {
@@ -103,9 +103,9 @@ export class AiService {
           urgency: urgency
         })
       );
-      console.log(`✅ [IA] Admin notifié avec succès pour le ticket: ${title}`);
+      console.log(` [IA] Admin notifié avec succès pour le ticket: ${title}`);
     } catch (error) {
-      console.error('❌ [IA] Erreur notification admin:');
+      console.error(' [IA] Erreur notification admin:');
       console.error('   - URL tentée:', `${this.backendUrl}/auth/notify-admin`);
       console.error('   - Erreur:', error.message);
       console.error('   - Stack:', error.stack);
